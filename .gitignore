@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+finance.db
+*.pyc
+finance_old.db 
+finance_backup_before_reset.db 
+*.db

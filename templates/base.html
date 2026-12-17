@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Финансовый менеджер{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">₽</span><span>мой<br>бюджет</span></a>
+    <div class="nav-caption">МЕНЮ</div>
+    <nav>
+      <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">⌂ <span>Обзор</span></a>
+      <a href="{{ url_for('accounts_page') }}" class="{% if request.endpoint == 'accounts_page' %}active{% endif %}">▤ <span>Счета</span></a>
+      <a href="{{ url_for('categories_page') }}" class="{% if request.endpoint == 'categories_page' %}active{% endif %}">◫ <span>Категории</span></a>
+      <a href="{{ url_for('operations_page') }}" class="{% if request.endpoint == 'operations_page' %}active{% endif %}">↕ <span>Операции</span></a>
+      <a href="{{ url_for('goals_page') }}" class="{% if request.endpoint == 'goals_page' %}active{% endif %}">◎ <span>Цели</span></a>
+    </nav>
+  </aside>
+  <main class="main">
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="messages">{% for category,message in messages %}<div class="message {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
